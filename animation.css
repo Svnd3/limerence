@@ -1,0 +1,394 @@
+/* ══════════════════════════════════════════════
+   LIMERENCE — animation.css
+   All keyframes, transitions, motion magic
+   ══════════════════════════════════════════════ */
+
+/* ── Float ── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  33%       { transform: translateY(-14px) rotate(1deg); }
+  66%       { transform: translateY(-8px) rotate(-1deg); }
+}
+.animate-float { animation: float 4s ease-in-out infinite; }
+
+/* ── Pulse Glow ── */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(196,75,255,0.3); }
+  50%       { box-shadow: 0 0 50px rgba(196,75,255,0.8), 0 0 80px rgba(255,107,157,0.4); }
+}
+.pulse-glow { animation: pulse-glow 2.5s ease-in-out infinite; }
+
+/* ── Heartbeat ── */
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  14%       { transform: scale(1.2); }
+  28%       { transform: scale(1); }
+  42%       { transform: scale(1.15); }
+  70%       { transform: scale(1); }
+}
+.heartbeat { animation: heartbeat 1.4s ease-in-out infinite; }
+
+/* ── Gradient Shift ── */
+@keyframes gradient-shift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.gradient-shift {
+  background-size: 200% 200%;
+  animation: gradient-shift 4s ease infinite;
+}
+
+/* ── Spin Slow ── */
+@keyframes spin-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes spin-rev  { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
+.spin-slow { animation: spin-slow 8s linear infinite; }
+.spin-rev  { animation: spin-rev 6s linear infinite; }
+
+/* ── Slide In ── */
+@keyframes slide-in-left  { from { transform: translateX(-40px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+@keyframes slide-in-right { from { transform: translateX(40px);  opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+@keyframes slide-in-up    { from { transform: translateY(30px);  opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes slide-in-down  { from { transform: translateY(-30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.slide-in-left  { animation: slide-in-left  0.45s cubic-bezier(0.34,1.56,0.64,1) both; }
+.slide-in-right { animation: slide-in-right 0.45s cubic-bezier(0.34,1.56,0.64,1) both; }
+.slide-in-up    { animation: slide-in-up    0.45s cubic-bezier(0.34,1.56,0.64,1) both; }
+.slide-in-down  { animation: slide-in-down  0.4s  cubic-bezier(0.34,1.56,0.64,1) both; }
+
+/* ── Fade In ── */
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+.fade-in { animation: fade-in 0.4s ease both; }
+
+/* ── Pop In ── */
+@keyframes pop-in { 0% { transform: scale(0.5); opacity: 0; } 80% { transform: scale(1.08); } 100% { transform: scale(1); opacity: 1; } }
+.pop-in { animation: pop-in 0.4s cubic-bezier(0.34,1.56,0.64,1) both; }
+
+/* ── Screen transitions ── */
+@keyframes screen-enter {
+  from { opacity: 0; transform: scale(0.96) translateY(16px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+.screen-enter { animation: screen-enter 0.5s cubic-bezier(0.22,1,0.36,1) both; }
+
+/* ── Message bubble pop ── */
+@keyframes msg-pop {
+  0%   { transform: scale(0.7) translateY(10px); opacity: 0; }
+  75%  { transform: scale(1.04) translateY(-2px); }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+.msg-pop { animation: msg-pop 0.35s cubic-bezier(0.34,1.56,0.64,1) both; }
+
+/* ── Typing dots ── */
+@keyframes typing-dot {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30%           { transform: translateY(-6px); opacity: 1; }
+}
+.typing-indicator span:nth-child(1) { animation: typing-dot 1.2s ease-in-out infinite 0s; }
+.typing-indicator span:nth-child(2) { animation: typing-dot 1.2s ease-in-out infinite 0.2s; }
+.typing-indicator span:nth-child(3) { animation: typing-dot 1.2s ease-in-out infinite 0.4s; }
+
+/* ── Orb drift ── */
+@keyframes orb-drift-1 { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(40px,-30px) scale(1.1)} }
+@keyframes orb-drift-2 { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(-30px,50px) scale(1.15)} }
+@keyframes orb-drift-3 { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(20px,40px) scale(0.9)} }
+.orb-1,.orb-a { animation: orb-drift-1 12s ease-in-out infinite; }
+.orb-2,.orb-b { animation: orb-drift-2 15s ease-in-out infinite; }
+.orb-3        { animation: orb-drift-3 10s ease-in-out infinite; }
+
+/* ── Lock glow rings ── */
+@keyframes lgr-pulse {
+  0%,100% { transform: scale(1); opacity: 0.4; }
+  50%      { transform: scale(1.2); opacity: 0.1; }
+}
+.lgr-1 { animation: lgr-pulse 2s ease-in-out infinite 0s; }
+.lgr-2 { animation: lgr-pulse 2s ease-in-out infinite 0.4s; }
+.lgr-3 { animation: lgr-pulse 2s ease-in-out infinite 0.8s; }
+
+/* ── Reveal spiral rings ── */
+@keyframes sr-spin-1 { from{transform:rotate(0deg)}  to{transform:rotate(360deg)} }
+@keyframes sr-spin-2 { from{transform:rotate(0deg)}  to{transform:rotate(-360deg)} }
+@keyframes sr-spin-3 { from{transform:rotate(0deg)}  to{transform:rotate(360deg)} }
+@keyframes sr-spin-4 { from{transform:rotate(0deg)}  to{transform:rotate(-360deg)} }
+.sr-1 { animation: sr-spin-1 1.2s linear infinite; }
+.sr-2 { animation: sr-spin-2 0.9s linear infinite; }
+.sr-3 { animation: sr-spin-3 1.5s linear infinite; }
+.sr-4 { animation: sr-spin-4 0.7s linear infinite; }
+
+/* ── Pulse orb ── */
+@keyframes orb-pulse {
+  0%,100% { transform: scale(0.8); opacity: 0.7; }
+  50%      { transform: scale(1.2); opacity: 1; }
+}
+.pulse-orb { animation: orb-pulse 0.8s ease-in-out infinite; }
+
+/* ── Confetti fall ── */
+@keyframes confetti-fall {
+  0%   { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(500px) rotate(720deg); opacity: 0; }
+}
+.confetti-piece {
+  animation: confetti-fall linear both;
+}
+
+/* ── Reveal avatar entrance ── */
+@keyframes reveal-avatar-in {
+  0%   { transform: scale(0) rotate(-180deg); opacity: 0; }
+  60%  { transform: scale(1.15) rotate(10deg); opacity: 1; }
+  80%  { transform: scale(0.95) rotate(-5deg); }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+.reveal-avatar-in { animation: reveal-avatar-in 0.9s cubic-bezier(0.22,1,0.36,1) both; }
+
+/* ── Revealed name in ── */
+@keyframes name-reveal {
+  0%   { letter-spacing: 0.5em; opacity: 0; }
+  100% { letter-spacing: 0.02em; opacity: 1; }
+}
+.name-reveal { animation: name-reveal 0.8s ease both; }
+
+/* ── XP gain flash ── */
+@keyframes xp-flash {
+  0%   { background: var(--grad-gold); transform: scale(1); }
+  30%  { transform: scale(1.05); }
+  60%  { background: var(--grad-main); }
+  100% { transform: scale(1); }
+}
+.xp-flash { animation: xp-flash 0.6s ease both; }
+
+/* ── Toast slide in ── */
+@keyframes toast-in  { from { transform: translateX(100px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+@keyframes toast-out { from { transform: translateX(0); opacity: 1; } to { transform: translateX(100px); opacity: 0; } }
+.toast-in  { animation: toast-in  0.35s cubic-bezier(0.34,1.56,0.64,1) both; }
+.toast-out { animation: toast-out 0.3s ease both; }
+
+/* ── Chat item stagger ── */
+.chat-item:nth-child(1) { animation-delay: 0.05s; }
+.chat-item:nth-child(2) { animation-delay: 0.10s; }
+.chat-item:nth-child(3) { animation-delay: 0.15s; }
+.chat-item:nth-child(4) { animation-delay: 0.20s; }
+.chat-item:nth-child(5) { animation-delay: 0.25s; }
+.chat-item:nth-child(n+6) { animation-delay: 0.30s; }
+
+/* ── Challenge card stagger ── */
+.challenge-card:nth-child(1) { animation-delay: 0.06s; }
+.challenge-card:nth-child(2) { animation-delay: 0.12s; }
+.challenge-card:nth-child(3) { animation-delay: 0.18s; }
+.challenge-card:nth-child(4) { animation-delay: 0.24s; }
+.challenge-card:nth-child(5) { animation-delay: 0.30s; }
+.challenge-card:nth-child(6) { animation-delay: 0.36s; }
+.challenge-card:nth-child(n+7) { animation-delay: 0.42s; }
+
+/* ── Heart burst ── */
+@keyframes heart-burst {
+  0%   { transform: translate(-50%,-50%) scale(0); opacity: 1; }
+  60%  { transform: translate(-50%,-50%) scale(1); opacity: 0.8; }
+  100% { transform: translate(-50%,-50%) scale(1.8); opacity: 0; }
+}
+.heart-burst {
+  position: absolute; pointer-events: none;
+  font-size: 32px; z-index: 100;
+  animation: heart-burst 0.7s ease-out both;
+}
+
+/* ── Notification bell shake ── */
+@keyframes bell-shake {
+  0%,100% { transform: rotate(0); }
+  20%     { transform: rotate(15deg); }
+  40%     { transform: rotate(-12deg); }
+  60%     { transform: rotate(8deg); }
+  80%     { transform: rotate(-5deg); }
+}
+.bell-shake { animation: bell-shake 0.5s ease; }
+
+/* ── Shine sweep ── */
+@keyframes shine-sweep {
+  0%   { left: -100%; opacity: 0; }
+  20%  { opacity: 1; }
+  80%  { opacity: 1; }
+  100% { left: 200%; opacity: 0; }
+}
+.shine-sweep::after {
+  content: '';
+  position: absolute; top: 0; bottom: 0;
+  width: 40%; left: -100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+  animation: shine-sweep 2.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* ── Profile cover shimmer ── */
+@keyframes cover-shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.profile-cover {
+  background-size: 200% 100%;
+  animation: gradient-shift 6s ease infinite;
+}
+
+/* ── Sidebar nav active indicator ── */
+@keyframes nav-pip {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+.snav-btn.active::after {
+  content: '';
+  display: block; height: 2px;
+  background: var(--grad-main);
+  border-radius: 99px;
+  margin-top: 3px;
+  animation: nav-pip 0.3s ease both;
+}
+
+/* ── Sticker bounce ── */
+@keyframes sticker-bounce {
+  0%   { transform: scale(0) rotate(-20deg); opacity: 0; }
+  60%  { transform: scale(1.3) rotate(5deg); opacity: 1; }
+  80%  { transform: scale(0.9) rotate(-2deg); }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+.sticker-msg { animation: sticker-bounce 0.5s cubic-bezier(0.34,1.56,0.64,1) both; }
+
+/* ── Home logo pulse ── */
+@keyframes logo-orbit {
+  0%,100% { text-shadow: 0 0 30px rgba(196,75,255,0.8); transform: scale(1); }
+  50%     { text-shadow: 0 0 60px rgba(255,107,157,0.9), 0 0 100px rgba(255,159,74,0.4); transform: scale(1.08); }
+}
+.home-logo-anim { animation: logo-orbit 3s ease-in-out infinite; }
+
+/* ── Particle twinkle ── */
+@keyframes twinkle {
+  0%,100% { opacity: 0.2; transform: scale(0.8); }
+  50%     { opacity: 1;   transform: scale(1.2); }
+}
+
+/* ── Stat card entrance ── */
+@keyframes stat-in {
+  from { transform: translateY(20px) scale(0.9); opacity: 0; }
+  to   { transform: translateY(0)    scale(1);   opacity: 1; }
+}
+.stat-card {
+  animation: stat-in 0.5s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+.stat-card:nth-child(1) { animation-delay: 0.1s; }
+.stat-card:nth-child(2) { animation-delay: 0.2s; }
+.stat-card:nth-child(3) { animation-delay: 0.3s; }
+.stat-card:nth-child(4) { animation-delay: 0.4s; }
+
+/* ── Gradient border spin ── */
+@keyframes grad-border {
+  0%   { filter: hue-rotate(0deg); }
+  100% { filter: hue-rotate(360deg); }
+}
+.grad-border-spin { animation: grad-border 4s linear infinite; }
+
+/* ── Button ripple ── */
+@keyframes ripple-out {
+  0%   { transform: scale(1); opacity: 0.5; }
+  100% { transform: scale(3); opacity: 0; }
+}
+.ripple {
+  position: absolute; border-radius: 50%;
+  background: rgba(255,255,255,0.35);
+  pointer-events: none;
+  animation: ripple-out 0.7s ease-out both;
+}
+
+/* ── Particle canvas animations ── */
+@keyframes particle-twinkle {
+  0%,100% { opacity: 0.1; }
+  50%     { opacity: 0.8; }
+}
+
+/* ── Daily challenge pulse border ── */
+@keyframes dc-border {
+  0%,100% { border-color: rgba(196,75,255,0.3); }
+  50%     { border-color: rgba(255,107,157,0.7); box-shadow: 0 0 30px rgba(196,75,255,0.2); }
+}
+.daily-challenge-card { animation: dc-border 3s ease-in-out infinite; }
+
+/* ── Reveal phase transition ── */
+@keyframes phase-fade-in {
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 1; transform: scale(1); }
+}
+.reveal-phase.active { animation: phase-fade-in 0.5s cubic-bezier(0.22,1,0.36,1) both; }
+
+/* ── Chat progress glow ── */
+@keyframes progress-glow {
+  0%,100% { box-shadow: none; }
+  50%     { box-shadow: 0 0 12px rgba(196,75,255,0.5); }
+}
+.chat-progress-fill { animation: progress-glow 2s ease-in-out infinite; }
+
+/* ── Reveal ring gradient ── */
+.reveal-modal-box svg defs { display: block; }
+
+/* ── Emoji picker pop ── */
+@keyframes picker-pop {
+  from { transform: scale(0.8) translateY(10px); opacity: 0; }
+  to   { transform: scale(1) translateY(0); opacity: 1; }
+}
+#emoji-picker:not(.hidden), #sticker-panel:not(.hidden) {
+  animation: picker-pop 0.25s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+
+/* ── Discover card hover trail ── */
+.discover-user-card::after {
+  content: ''; position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: var(--grad-main);
+  border-radius: 3px 0 0 3px;
+  transform: scaleY(0);
+  transition: transform 0.3s ease;
+  transform-origin: bottom;
+}
+.discover-user-card:hover::after { transform: scaleY(1); transform-origin: top; }
+
+/* ── XP bar shimmer ── */
+@keyframes bar-shimmer {
+  0%   { background-position: -200px 0; }
+  100% { background-position: 200px 0; }
+}
+.xp-bar-fill {
+  background: var(--grad-main);
+  background-size: 200px 100%;
+}
+
+/* ── Auth panel enter ── */
+@keyframes auth-panel-in {
+  from { opacity: 0; transform: translateY(30px) scale(0.95); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.auth-panel.active { animation: auth-panel-in 0.5s cubic-bezier(0.22,1,0.36,1) both; }
+
+/* ── Sidebar slide ── */
+@keyframes sidebar-in {
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(0); }
+}
+
+/* ── Vibe card hover ── */
+.vibe-card { transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), background 0.3s; }
+.vibe-card:hover { transform: scale(1.02) translateX(4px); }
+
+/* ── Global hover lift ── */
+.hover-lift { transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1); }
+.hover-lift:hover { transform: translateY(-4px); }
+
+/* ── Flicker (neon sign effect) ── */
+@keyframes flicker {
+  0%,19%,21%,23%,25%,54%,56%,100% { opacity: 1; }
+  20%,24%,55% { opacity: 0.5; }
+}
+.flicker { animation: flicker 5s linear infinite; }
+
+/* Reduce motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

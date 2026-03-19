@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Limerence — Where Crushes Meet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet" />
+  <!-- EmailJS SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="animation.css" />
+</head>
+<body>
+
+  <canvas id="particle-canvas"></canvas>
+  <div id="cursor-glow"></div>
+  <div id="cursor-dot"></div>
+
+  <!-- ══════════════ INVITE LANDING (shown when ?invite=CODE) ══════════════ -->
+  <div id="invite-screen" class="screen">
+    <div class="invite-bg">
+      <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
+    </div>
+    <div class="invite-content">
+      <div class="invite-heart animate-float">
+        <svg viewBox="0 0 60 60" fill="none"><path d="M30 52s-22-14-22-28a12 12 0 0 1 22-6.7A12 12 0 0 1 52 24c0 14-22 28-22 28z" fill="url(#hg2)"/><defs><linearGradient id="hg2" x1="8" y1="10" x2="52" y2="52"><stop stop-color="#FF6B9D"/><stop offset=".5" stop-color="#C44BFF"/><stop offset="1" stop-color="#FF9F4A"/></linearGradient></defs></svg>
+      </div>
+      <p class="invite-eyebrow">✨ Someone has a secret feeling for you</p>
+      <h1 class="invite-title">You've been invited<br/>to <span>limerence</span></h1>
+      <p class="invite-sub">Someone who knows you sent you this link.<br/>They're waiting — anonymously — on the other side.</p>
+      <div id="invite-note-box" class="invite-note-box hidden">
+        <p class="invite-note-label">They left you a note:</p>
+        <p class="invite-note-text" id="invite-note-text">"…"</p>
+      </div>
+      <p class="invite-mode-prompt">How do you want to connect?</p>
+      <div class="invite-mode-pick">
+        <div class="invite-mode-card" id="invite-mode-quest">
+          <div class="imc-icon">🎯</div>
+          <h3>Quest Mode</h3>
+          <p>Complete fun challenges together to earn clues and gradually reveal who they are.</p>
+          <span class="imc-badge">Recommended ✨</span>
+        </div>
+        <div class="invite-mode-card" id="invite-mode-direct">
+          <div class="imc-icon">💬</div>
+          <h3>Direct Mode</h3>
+          <p>Skip the games. Chat anonymously right now and reveal yourselves whenever you choose.</p>
+        </div>
+      </div>
+      <p class="invite-legal">You'll create a free Limerence account to continue. Your identity stays hidden until you both decide to reveal.</p>
+    </div>
+  </div>
+
+  <!-- ══════════════ SPLASH ══════════════ -->
+  <div id="splash-screen" class="screen active">
+    <div class="splash-bg"></div>
+    <div class="splash-content">
+      <div class="logo-wrap animate-float">
+        <div class="logo-icon">
+          <svg viewBox="0 0 60 60" fill="none"><path d="M30 52s-22-14-22-28a12 12 0 0 1 22-6.7A12 12 0 0 1 52 24c0 14-22 28-22 28z" fill="url(#hg)"/><defs><linearGradient id="hg" x1="8" y1="10" x2="52" y2="52"><stop stop-color="#FF6B9D"/><stop offset=".5" stop-color="#C44BFF"/><stop offset="1" stop-color="#FF9F4A"/></linearGradient></defs></svg>
+        </div>
+        <h1 class="logo-text">limerence</h1>
+        <p class="logo-tagline">feel it. hide it. reveal it.</p>
+      </div>
+      <button class="btn-splash" id="btn-start">Begin Your Story</button>
+      <p class="splash-sub">anonymous · safe · magical</p>
+    </div>
+    <div class="splash-orbs">
+      <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
+    </div>
+  </div>
+
+  <!-- ══════════════ AUTH ══════════════ -->
+  <div id="auth-screen" class="screen">
+    <div class="auth-bg"></div>
+    <div class="auth-container">
+
+      <!-- Login -->
+      <div id="login-panel" class="auth-panel active">
+        <div class="auth-logo"><div class="auth-logo-icon">💫</div><h2>limerence</h2></div>
+        <div class="auth-form">
+          <div class="input-group">
+            <input type="text" id="login-username" placeholder="Username" autocomplete="username"/>
+            <span class="input-icon">@</span>
+          </div>
+          <div class="input-group">
+            <input type="password" id="login-password" placeholder="Password" autocomplete="current-password"/>
+            <span class="input-icon toggle-pw" data-target="login-password">👁</span>
+          </div>
+          <div class="auth-error hidden" id="login-error"></div>
+          <button class="btn-auth" id="btn-login">Log In</button>
+          <div class="auth-divider"><span>OR</span></div>
+          <button class="btn-auth-outline" id="btn-to-register">Create New Account</button>
+        </div>
+        <p class="auth-legal">By continuing you agree to our Terms and Privacy Policy.</p>
+      </div>
+
+      <!-- Register -->
+      <div id="register-panel" class="auth-panel">
+        <div class="auth-logo"><div class="auth-logo-icon">✨</div><h2>Join Limerence</h2></div>
+        <div class="auth-form">
+          <div class="input-group">
+            <input type="text" id="reg-name" placeholder="Your name"/>
+            <span class="input-icon">👤</span>
+          </div>
+          <div class="input-group">
+            <input type="text" id="reg-username" placeholder="Username (no spaces)"/>
+            <span class="input-icon">@</span>
+          </div>
+          <div class="input-group">
+            <input type="email" id="reg-email" placeholder="Email (optional — for account recovery)"/>
+            <span class="input-icon">✉</span>
+          </div>
+          <div class="input-group">
+            <input type="password" id="reg-password" placeholder="Password (min 6 characters)"/>
+            <span class="input-icon toggle-pw" data-target="reg-password">👁</span>
+          </div>
+          <div class="input-group">
+            <input type="password" id="reg-password2" placeholder="Confirm password"/>
+            <span class="input-icon">🔑</span>
+          </div>
+          <div class="auth-error hidden" id="reg-error"></div>
+          <div class="avatar-picker">
+            <p class="picker-label">Choose your vibe</p>
+            <div class="avatar-grid">
+              <div class="avatar-opt selected" data-avatar="🌹">🌹</div>
+              <div class="avatar-opt" data-avatar="🦋">🦋</div>
+              <div class="avatar-opt" data-avatar="🌙">🌙</div>
+              <div class="avatar-opt" data-avatar="⚡">⚡</div>
+              <div class="avatar-opt" data-avatar="🔮">🔮</div>
+              <div class="avatar-opt" data-avatar="🌊">🌊</div>
+              <div class="avatar-opt" data-avatar="🦄">🦄</div>
+              <div class="avatar-opt" data-avatar="🌸">🌸</div>
+            </div>
+          </div>
+          <button class="btn-auth" id="btn-register">Create Account</button>
+          <button class="btn-auth-ghost" id="btn-to-login">Already have an account?</button>
+        </div>
+      </div>
+    </div>
+    <div class="auth-orbs"><div class="orb orb-a"></div><div class="orb orb-b"></div></div>
+  </div>
+
+  <!-- ══════════════ MAIN APP ══════════════ -->
+  <div id="app-screen" class="screen">
+
+    <aside id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">💫 limerence</div>
+        <button class="sidebar-compose" id="btn-new-chat" title="New Connection">+</button>
+      </div>
+      <div class="sidebar-profile" id="sidebar-profile-btn">
+        <div class="profile-avatar-sm" id="sidebar-avatar">🌹</div>
+        <div class="profile-info-sm">
+          <span class="profile-name-sm" id="sidebar-name">You</span>
+          <span class="profile-status-sm">● Online</span>
+        </div>
+        <div class="profile-xp-badge" id="sidebar-xp">Lv.1</div>
+      </div>
+      <div class="sidebar-search">
+        <input type="text" id="chat-search" placeholder="🔍  Search conversations…"/>
+      </div>
+      <div class="sidebar-tabs">
+        <button class="stab active" data-tab="chats">Chats</button>
+        <button class="stab" data-tab="discover">Discover</button>
+        <button class="stab" data-tab="vibes">Vibes</button>
+      </div>
+      <div class="chat-list" id="chat-list"></div>
+      <div class="discover-list hidden" id="discover-list">
+        <p class="section-label">Anonymous Crushes</p>
+        <div id="discover-users"></div>
+      </div>
+      <div class="vibes-list hidden" id="vibes-list">
+        <p class="section-label">Daily Vibes &amp; Prompts</p>
+        <div id="vibes-content"></div>
+      </div>
+      <div class="sidebar-nav">
+        <button class="snav-btn active" id="nav-home" title="Home">🏠</button>
+        <button class="snav-btn" id="nav-crush-invite" title="Invite Crush">💌</button>
+        <button class="snav-btn" id="nav-challenges" title="Challenges">🎯</button>
+        <button class="snav-btn" id="nav-reveals" title="Reveals">🔮</button>
+        <button class="snav-btn" id="nav-profile" title="Profile">👤</button>
+        <button class="snav-btn" id="nav-settings" title="Settings">⚙️</button>
+      </div>
+    </aside>
+
+    <main id="main-content">
+
+      <!-- Home Panel -->
+      <div id="panel-home" class="panel active">
+        <div class="home-hero">
+          <div class="home-hero-inner">
+            <div class="home-logo-anim">💫</div>
+            <h2 class="home-title">Welcome back, <span id="home-username">Wanderer</span></h2>
+            <p class="home-sub">Your secret connections are waiting.</p>
+          </div>
+          <div class="stats-row">
+            <div class="stat-card"><span class="stat-num" id="stat-chats">0</span><span class="stat-lbl">Connections</span></div>
+            <div class="stat-card"><span class="stat-num" id="stat-challenges">0</span><span class="stat-lbl">Challenges</span></div>
+            <div class="stat-card"><span class="stat-num" id="stat-reveals">0</span><span class="stat-lbl">Reveals</span></div>
+            <div class="stat-card"><span class="stat-num" id="stat-xp">0</span><span class="stat-lbl">XP</span></div>
+          </div>
+          <div class="xp-bar-wrap">
+            <div class="xp-bar-label"><span id="xp-level-label">Level 1 — Rising Flame</span><span id="xp-percent-label">0 / 100 XP</span></div>
+            <div class="xp-bar"><div class="xp-bar-fill" id="xp-bar-fill" style="width:0%"></div></div>
+          </div>
+          <!-- Quick Invite CTA -->
+          <div class="quick-invite-cta">
+            <div class="qic-left">
+              <div class="qic-icon">💌</div>
+              <div>
+                <h3>Tell your crush — anonymously</h3>
+                <p>Generate a secret link. Share it anywhere. They'll never know it's from you.</p>
+              </div>
+            </div>
+            <button class="btn-qic" id="btn-quick-invite">Invite Crush →</button>
+          </div>
+          <div class="daily-challenge-card">
+            <div class="dc-badge">TODAY'S CHALLENGE</div>
+            <p class="dc-text" id="dc-text">Send a compliment without revealing who you are.</p>
+            <div class="dc-reward">+30 XP · Unlock: Name Initial Reveal</div>
+            <button class="btn-dc" id="btn-daily-accept">Accept Challenge</button>
+          </div>
+          <div class="trending-section">
+            <p class="section-label">🔥 Trending Vibes</p>
+            <div class="trending-tags" id="trending-tags"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ CRUSH INVITE PANEL ══ -->
+      <div id="panel-crush-invite" class="panel">
+        <div class="invite-panel-wrap">
+          <div class="invite-panel-header">
+            <h2>💌 Invite Your Crush</h2>
+            <p>Fill in a few details. We'll generate a unique secret link you can share anywhere — Instagram DM, WhatsApp, TikTok bio, anywhere you like. They'll never know it came from you until you're both ready.</p>
+          </div>
+
+          <!-- Step 1 -->
+          <div class="invite-step" id="invite-step-1">
+            <div class="invite-step-badge">Step 1 of 2 — Their Details</div>
+            <div class="invite-form">
+              <div class="input-group">
+                <input type="text" id="crush-name" placeholder="Their first name or nickname *"/>
+                <span class="input-icon">👤</span>
+              </div>
+              <div class="input-group">
+                <input type="text" id="crush-instagram" placeholder="Their Instagram handle (optional — e.g. @username)"/>
+                <span class="input-icon">📸</span>
+              </div>
+              <div class="input-group">
+                <textarea id="crush-note" placeholder="A secret note to include when they open the link (optional)…" rows="3" style="resize:none"></textarea>
+              </div>
+              <div class="mode-selector">
+                <p class="mode-selector-label">What mode should they land on?</p>
+                <div class="mode-cards">
+                  <div class="mode-card selected" data-mode="quest">
+                    <span class="mc-icon">🎯</span>
+                    <span class="mc-title">Quest Mode</span>
+                    <span class="mc-desc">Challenges &amp; gradual reveals</span>
+                  </div>
+                  <div class="mode-card" data-mode="direct">
+                    <span class="mc-icon">💬</span>
+                    <span class="mc-title">Direct Mode</span>
+                    <span class="mc-desc">Straight to anonymous chat</span>
+                  </div>
+                  <div class="mode-card" data-mode="choice">
+                    <span class="mc-icon">🎲</span>
+                    <span class="mc-title">Let Them Choose</span>
+                    <span class="mc-desc">They decide on arrival</span>
+                  </div>
+                </div>
+              </div>
+              <div class="auth-error hidden" id="invite-form-error"></div>
+              <button class="btn-auth" id="btn-generate-link">✨ Generate My Secret Link</button>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="invite-step hidden" id="invite-step-2">
+            <div class="invite-step-badge">Step 2 of 2 — Share Your Link</div>
+
+            <div class="generated-link-box">
+              <div class="glb-icon heartbeat">💌</div>
+              <div class="glb-link" id="generated-link-text">loading…</div>
+              <button class="glb-copy-btn" id="btn-copy-link">📋 Copy</button>
+            </div>
+
+            <div class="email-status-box" id="email-status-box">
+              <div id="esb-sending">⏳ Sending notification to @limerence_reveals…</div>
+              <div id="esb-success" class="hidden">✅ Notified! @limerence_reveals on Instagram will DM your crush's handle with this link.</div>
+              <div id="esb-fail" class="hidden">⚠️ Auto-notify failed. No worries — share the link manually using the buttons below.</div>
+            </div>
+
+            <p class="share-instruction">Share this link however you like. Tap a button to pre-fill the message:</p>
+            <div class="share-buttons">
+              <button class="share-btn share-ig"  id="share-instagram">📸 Copy Instagram DM</button>
+              <button class="share-btn share-wa"  id="share-whatsapp">💬 WhatsApp</button>
+              <button class="share-btn share-tw"  id="share-twitter">🐦 X / Twitter</button>
+              <button class="share-btn share-sms" id="share-sms">📱 SMS</button>
+            </div>
+
+            <div class="invite-history-wrap">
+              <p class="invite-history-label">📋 Your past invites</p>
+              <div class="invite-history" id="invite-history"></div>
+            </div>
+
+            <button class="btn-auth-outline" id="btn-new-invite">Create Another Invite</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chat Panel -->
+      <div id="panel-chat" class="panel">
+        <div class="mode-banner hidden" id="mode-banner">
+          <span id="mode-banner-text">🎯 Quest Mode active</span>
+          <button class="mode-banner-close" id="mode-banner-close">✕</button>
+        </div>
+        <div class="chat-header">
+          <div class="chat-header-info">
+            <div class="chat-avatar" id="chat-avatar">?</div>
+            <div>
+              <div class="chat-name" id="chat-name">Anonymous</div>
+              <div class="chat-sub-status" id="chat-typing-status">online</div>
+            </div>
+          </div>
+          <div class="chat-header-actions">
+            <button class="chat-action-btn" id="btn-challenge-in-chat" title="Challenge">🎯</button>
+            <button class="chat-action-btn" id="btn-reveal-in-chat" title="Reveal">🔮</button>
+            <button class="chat-action-btn" id="btn-react-bomb" title="React Bomb">💥</button>
+          </div>
+        </div>
+        <div class="chat-progress-bar">
+          <div class="chat-progress-fill" id="chat-progress-fill"></div>
+          <span class="chat-progress-label" id="chat-progress-label">Reveal Progress: 0%</span>
+        </div>
+        <div class="messages-area" id="messages-area">
+          <div class="messages-date-divider"><span>Today</span></div>
+        </div>
+        <div class="typing-indicator hidden" id="typing-indicator">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="chat-input-bar">
+          <input type="file" id="chat-image-input" accept="image/*" style="display:none"/>
+          <input type="file" id="profile-pic-input" accept="image/*" style="display:none"/>
+          <button class="input-btn" id="btn-emoji">😊</button>
+          <div class="emoji-picker hidden" id="emoji-picker"></div>
+          <input type="text" id="message-input" placeholder="Type a secret message…"/>
+          <button class="input-btn" id="btn-image-upload" title="Photo">📷</button>
+          <button class="input-btn" id="btn-sticker" title="Sticker">🎴</button>
+          <button class="input-btn" id="btn-voice-note" title="Voice">🎤</button>
+          <button class="send-btn" id="btn-send">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Challenges Panel -->
+      <div id="panel-challenges" class="panel">
+        <div class="panel-header-bar"><h2>🎯 Challenges</h2><p>Complete challenges to earn XP and unlock reveals</p></div>
+        <div class="challenges-grid" id="challenges-grid"></div>
+      </div>
+
+      <!-- Reveals Panel -->
+      <div id="panel-reveals" class="panel">
+        <div class="panel-header-bar"><h2>🔮 Reveal Vault</h2><p>Earned reveals appear here</p></div>
+        <div class="reveals-container" id="reveals-container"></div>
+      </div>
+
+      <!-- Profile Panel -->
+      <div id="panel-profile" class="panel">
+        <div class="profile-hero">
+          <div class="profile-cover"></div>
+          <div class="profile-main-info">
+            <div class="profile-avatar-lg" id="profile-avatar-lg">🌹</div>
+            <div style="display:flex;gap:8px;margin-bottom:12px;">
+              <button class="btn-edit-profile" id="btn-edit-avatar">📷 Upload Photo</button>
+              <button class="btn-edit-profile" id="btn-change-emoji">🎲 Random Emoji</button>
+            </div>
+            <h2 class="profile-display-name" id="profile-display-name">Your Name</h2>
+            <p class="profile-handle" id="profile-handle">@username</p>
+            <p class="profile-bio" id="profile-bio">No bio yet.</p>
+            <div class="profile-badges" id="profile-badges"></div>
+          </div>
+          <div class="profile-stats-row">
+            <div class="pstat"><span id="pstat-chats">0</span><small>Chats</small></div>
+            <div class="pstat"><span id="pstat-xp">0</span><small>XP</small></div>
+            <div class="pstat"><span id="pstat-reveals">0</span><small>Reveals</small></div>
+            <div class="pstat"><span id="pstat-level">1</span><small>Level</small></div>
+          </div>
+        </div>
+        <div class="profile-sections">
+          <div class="profile-section-card">
+            <h3>✏️ Edit Your Vibe</h3>
+            <div class="input-group"><input type="text" id="edit-display-name" placeholder="Display Name"/></div>
+            <div class="input-group"><textarea id="edit-bio" rows="3" placeholder="Write your bio…"></textarea></div>
+            <div class="input-group"><input type="text" id="edit-mood" placeholder="Current mood (e.g. 🌙 night owl)"/></div>
+            <button class="btn-save-profile" id="btn-save-profile">Save Changes</button>
+          </div>
+          <div class="profile-section-card">
+            <h3>🧬 Personality Tag</h3>
+            <div class="personality-tags" id="personality-tags"></div>
+          </div>
+          <div class="profile-section-card">
+            <h3>🏆 Achievements</h3>
+            <div class="achievements-grid" id="achievements-grid"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Settings Panel -->
+      <div id="panel-settings" class="panel">
+        <div class="panel-header-bar"><h2>⚙️ Settings</h2></div>
+        <div class="settings-list">
+          <div class="settings-group">
+            <h3>Account</h3>
+            <div class="setting-row"><span>Logged in as</span><span id="settings-username" style="color:var(--violet);font-size:13px">@user</span></div>
+            <div class="setting-row"><span>Change Password</span><button class="setting-btn" id="btn-change-pw">Change</button></div>
+            <div class="setting-row"><span>Email Notifications</span><label class="toggle-switch"><input type="checkbox" id="toggle-notifs" checked/><span class="toggle-slider"></span></label></div>
+          </div>
+          <div class="settings-group">
+            <h3>Privacy</h3>
+            <div class="setting-row"><span>Anonymous Mode</span><label class="toggle-switch"><input type="checkbox" id="toggle-anon" checked/><span class="toggle-slider"></span></label></div>
+            <div class="setting-row"><span>Read Receipts</span><label class="toggle-switch"><input type="checkbox" id="toggle-read"/><span class="toggle-slider"></span></label></div>
+          </div>
+          <div class="settings-group">
+            <h3>Appearance</h3>
+            <div class="setting-row"><span>Theme</span><div class="theme-btns"><button class="theme-btn active" data-theme="dark">Dark</button><button class="theme-btn" data-theme="rose">Rose</button><button class="theme-btn" data-theme="midnight">Midnight</button></div></div>
+            <div class="setting-row"><span>Reduce Animations</span><label class="toggle-switch"><input type="checkbox" id="toggle-reduce-anim"/><span class="toggle-slider"></span></label></div>
+          </div>
+          <div class="settings-group">
+            <div class="setting-row danger-row"><span>Log Out</span><button class="setting-btn danger" id="btn-logout">Log Out</button></div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ══════════════ MODALS ══════════════ -->
+
+  <!-- New Chat -->
+  <div class="modal-overlay hidden" id="modal-new-chat">
+    <div class="modal-box">
+      <button class="modal-close" data-close="modal-new-chat">✕</button>
+      <h3>💌 New Secret Connection</h3>
+      <p>Enter a Limerence username to start an anonymous chat.</p>
+      <div class="input-group"><input type="text" id="new-chat-username" placeholder="Username…"/><span class="input-icon">@</span></div>
+      <div class="crush-match-preview hidden" id="crush-match-preview">
+        <div class="crush-match-avatar" id="crush-match-avatar">?</div>
+        <span id="crush-match-name">Unknown</span><span class="match-check">✓</span>
+      </div>
+      <button class="btn-auth" id="btn-start-chat">Start Anonymous Chat</button>
+    </div>
+  </div>
+
+  <!-- Change Password -->
+  <div class="modal-overlay hidden" id="modal-change-pw">
+    <div class="modal-box">
+      <button class="modal-close" data-close="modal-change-pw">✕</button>
+      <h3>🔑 Change Password</h3>
+      <div class="input-group"><input type="password" id="pw-current" placeholder="Current password"/></div>
+      <div class="input-group"><input type="password" id="pw-new" placeholder="New password (min 6 chars)"/></div>
+      <div class="input-group"><input type="password" id="pw-new2" placeholder="Confirm new password"/></div>
+      <div class="auth-error hidden" id="pw-error"></div>
+      <button class="btn-auth" id="btn-save-pw" style="margin-top:12px">Save Password</button>
+    </div>
+  </div>
+
+  <!-- Challenge -->
+  <div class="modal-overlay hidden" id="modal-challenge">
+    <div class="modal-box challenge-modal">
+      <button class="modal-close" data-close="modal-challenge">✕</button>
+      <div class="challenge-icon-lg" id="challenge-modal-icon">🎯</div>
+      <h3 id="challenge-modal-title">Challenge</h3>
+      <p id="challenge-modal-desc">Description</p>
+      <div class="challenge-reward-badge">
+        <span id="challenge-modal-reward">+50 XP</span>
+        <span id="challenge-modal-unlock">Unlocks: Reveal</span>
+      </div>
+      <button class="btn-auth" id="btn-accept-challenge">Accept Challenge</button>
+    </div>
+  </div>
+
+  <!-- Reveal -->
+  <div class="modal-overlay hidden" id="modal-reveal">
+    <div class="reveal-modal-box">
+      <div class="reveal-stage">
+        <div class="reveal-phase active" id="reveal-phase-1">
+          <div class="reveal-lock-anim">
+            <div class="lock-outer"><div class="lock-shackle"></div><div class="lock-body">🔒</div></div>
+            <div class="lock-glow-rings"><div class="lgr lgr-1"></div><div class="lgr lgr-2"></div><div class="lgr lgr-3"></div></div>
+          </div>
+          <h3>You've Earned a Reveal!</h3>
+          <p>Are you ready to discover who's been connecting with you?</p>
+          <button class="btn-reveal-start" id="btn-reveal-start">Reveal My Crush 🔮</button>
+        </div>
+        <div class="reveal-phase" id="reveal-phase-2">
+          <div class="unlocking-animation">
+            <div class="spiral-rings"><div class="sr sr-1"></div><div class="sr sr-2"></div><div class="sr sr-3"></div><div class="sr sr-4"></div></div>
+            <div class="pulse-orb"></div>
+          </div>
+          <h3 class="reveal-processing">Unlocking the mystery…</h3>
+          <div class="reveal-progress-ring">
+            <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" class="rp-bg"/><circle cx="50" cy="50" r="40" class="rp-fill" id="reveal-ring-fill"/></svg>
+            <span id="reveal-percent">0%</span>
+          </div>
+        </div>
+        <div class="reveal-phase" id="reveal-phase-3">
+          <div class="confetti-container" id="confetti-container"></div>
+          <div class="revealed-identity">
+            <div class="revealed-avatar-wrap"><div class="revealed-avatar-glow"></div><div class="revealed-avatar" id="revealed-avatar">🌹</div></div>
+            <div class="revealed-name-wrap">
+              <p class="reveal-tag">Your secret crush is…</p>
+              <h2 class="revealed-name" id="revealed-name">Someone Special</h2>
+              <p class="revealed-handle" id="revealed-handle">@username</p>
+            </div>
+            <div class="revealed-actions">
+              <button class="btn-revealed-chat" id="btn-revealed-chat">💬 Chat Now</button>
+              <button class="btn-revealed-share">📤 Share Moment</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="reveal-close modal-close" data-close="modal-reveal">✕</button>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+  <div class="sticker-panel hidden" id="sticker-panel">
+    <p class="sticker-label">Reaction Stickers</p>
+    <div class="sticker-grid" id="sticker-grid"></div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
